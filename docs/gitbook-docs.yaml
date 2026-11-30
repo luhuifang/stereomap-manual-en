@@ -1,0 +1,11 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: StereoMap User Manual V4.3
+  structure:
+    - type: space
+      key: space-1
+      title: StereoMap User Manual V4.3
+      path: stereomap-user-manual-v4.x
+      default: true
+      content:
+        directory: null
