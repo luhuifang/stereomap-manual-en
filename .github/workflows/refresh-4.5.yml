@@ -91,7 +91,8 @@ jobs:
             --staging-root "$RUNNER_TEMP/manual-refresh" \
             --cache-dir "$RUNNER_TEMP/manual-avif-cache"
 
-          git diff --check
+          # GitBook exports emit whitespace-only indented lines; ignore them here.
+          git -c core.whitespace=-trailing-space diff --check
           if ! git diff --quiet -- . ":(exclude)docs/**"; then
             echo "Refresh changed files outside docs/:" >&2
             git diff --name-only -- . ":(exclude)docs/**" >&2
@@ -128,7 +129,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- docs
-          git diff --cached --check
+          git -c core.whitespace=-trailing-space diff --cached --check
           git commit -m "manual: auto-refresh 4.5 from main $SOURCE_SHORT"
 
           git fetch --no-tags origin \
